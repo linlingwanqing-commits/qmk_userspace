@@ -1,6 +1,6 @@
 {
   "manufacturer": "gcjj",
-  "keyboard_name": "4*5minikeyboard",
+  "keyboard_name": "4x5minikeyboard",
   "maintainer": "gcjj",
   "processor": "RP2040",
   "bootloader": "rp2040",
