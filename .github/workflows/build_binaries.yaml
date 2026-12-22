@@ -29,14 +29,15 @@ jobs:
           make 4x5minikeyboard:vial
 
       - name: 上传固件
-        uses: actions/upload-artifact@v4
-        with:
-          name: firmware
-          path: |
-              vial-qmk/.build/*.uf2
-              vial-qmk/.build/*.bin
-              vial-qmk/.build/*.hex
-          if-no-files-found: error
+  uses: actions/upload-artifact@v4
+  with:
+    name: firmware
+    path: |
+      vial-qmk/.build/*.uf2
+      vial-qmk/.build/*.bin
+      vial-qmk/.build/*.hex
+    include-hidden-files: true
+    if-no-files-found: error
 
       - name: 列出构建产物
         run: ls -la vial-qmk/.build/
