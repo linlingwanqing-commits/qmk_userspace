@@ -25,12 +25,13 @@ jobs:
           cp -r keyboards/4x5minikeyboard vial-qmk/keyboards/
           ls -la vial-qmk/keyboards/4x5minikeyboard/
 
-      - name: 检查 qmk 命令
+      - name: 检查 keymap 文件
         shell: bash
         run: |
           set -x
-          which qmk
-          qmk --version
+          find vial-qmk/keyboards/4x5minikeyboard/keymaps -type f
+          echo "--- keymaps/vial 内容 ---"
+          ls -la vial-qmk/keyboards/4x5minikeyboard/keymaps/vial/ 2>/dev/null || echo "keymaps/vial 目录不存在"
 
       - name: 编译
         shell: bash
@@ -38,7 +39,6 @@ jobs:
           set -x
           cd vial-qmk
           pwd
-          ls -la keyboards/4x5minikeyboard/
           git config --global --add safe.directory $(pwd)
           export QMK_HOME=$(pwd)
           qmk compile -kb 4x5minikeyboard -km vial 2>&1 | tee /tmp/build.log
