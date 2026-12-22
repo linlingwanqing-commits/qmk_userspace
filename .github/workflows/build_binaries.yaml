@@ -22,23 +22,25 @@ jobs:
         shell: bash
         run: |
           set -x
-          cp -r keyboards/4x5minikeyboard vial-qmk/keyboards/
-          ls -la vial-qmk/keyboards/4x5minikeyboard/
+          mkdir -p vial-qmk/keyboards/4x5minikeyboard
+          cp -r keyboards/4x5minikeyboard/* vial-qmk/keyboards/4x5minikeyboard/
+          echo "=== 复制后的完整结构 ==="
+          find vial-qmk/keyboards/4x5minikeyboard -type f
 
       - name: 检查 keymap 文件
         shell: bash
         run: |
           set -x
-          find vial-qmk/keyboards/4x5minikeyboard/keymaps -type f
-          echo "--- keymaps/vial 内容 ---"
-          ls -la vial-qmk/keyboards/4x5minikeyboard/keymaps/vial/ 2>/dev/null || echo "keymaps/vial 目录不存在"
+          ls -la vial-qmk/keyboards/4x5minikeyboard/keymaps/vial/
+          ls -la vial-qmk/keyboards/4x5minikeyboard/keymaps/default/
+          test -f vial-qmk/keyboards/4x5minikeyboard/keymaps/vial/keymap.c && echo "vial keymap.c 存在" || echo "vial keymap.c 缺失！"
+          test -f vial-qmk/keyboards/4x5minikeyboard/keymaps/default/keymap.c && echo "default keymap.c 存在" || echo "default keymap.c 缺失！"
 
       - name: 编译
         shell: bash
         run: |
           set -x
           cd vial-qmk
-          pwd
           git config --global --add safe.directory $(pwd)
           export QMK_HOME=$(pwd)
           qmk compile -kb 4x5minikeyboard -km vial 2>&1 | tee /tmp/build.log
