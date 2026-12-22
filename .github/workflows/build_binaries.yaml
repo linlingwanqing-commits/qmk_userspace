@@ -20,16 +20,25 @@ jobs:
 
       - name: 把键盘定义放进 vial-qmk
         run: |
+          set -x
           cp -r keyboards/4x5minikeyboard vial-qmk/keyboards/
           ls -la vial-qmk/keyboards/4x5minikeyboard/
 
+      - name: 检查 make
+        run: |
+          set -x
+          which make
+          make --version
+
       - name: 编译
         run: |
+          set -x
           cd vial-qmk
           pwd
           ls -la keyboards/4x5minikeyboard/
           git config --global --add safe.directory $(pwd)
           make 4x5minikeyboard:vial 2>&1 | tee /tmp/build.log
+          echo "make exit code: ${PIPESTATUS[0]}"
 
       - name: 显示编译日志末尾
         if: always()
