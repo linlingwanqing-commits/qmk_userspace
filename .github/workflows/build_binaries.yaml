@@ -1,14 +1,38 @@
-name: Build QMK firmware
+name: Build 4x5minikeyboard
 
 on: [push, workflow_dispatch]
 
-permissions:
-  contents: write
-
 jobs:
   build:
-    name: 'QMK Userspace Build'
-    uses: qmk/.github/.github/workflows/qmk_userspace_build.yml@main
-    with:
-      qmk_repo: linlingwanqing-commits/vial-qmk
-      qmk_ref: vial
+    runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli
+    steps:
+      - name: Checkout 轻量仓库
+        uses: actions/checkout@v4
+
+      - name: Checkout vial-qmk
+        uses: actions/checkout@v4
+        with:
+          repository: vial-kb/vial-qmk
+          ref: vial
+          path: vial-qmk
+          submodules: recursive
+
+      - name: 把键盘定义放进 vial-qmk
+        run: |
+          cp -r keyboards/4x5minikeyboard vial-qmk/keyboards/
+
+      - name: 编译
+        run: |
+          cd vial-qmk
+          git config --global --add safe.directory $(pwd)
+          make 4x5minikeyboard:vial
+
+      - name: 上传固件
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: |
+            vial-qmk/*.uf2
+            vial-qmk/*.bin
+            vial-qmk/*.hex
