@@ -37,7 +37,7 @@ jobs:
 
       - name: 上传固件
         uses: actions/upload-artifact@v4
-        with:
+
         name: firmware
         path: firmware/*
         if-no-files-found: error
