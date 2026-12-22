@@ -21,24 +21,37 @@ jobs:
       - name: 把键盘定义放进 vial-qmk
         run: |
           cp -r keyboards/4x5minikeyboard vial-qmk/keyboards/
+          ls -la vial-qmk/keyboards/4x5minikeyboard/
 
       - name: 编译
         run: |
           cd vial-qmk
+          pwd
+          ls -la keyboards/4x5minikeyboard/
           git config --global --add safe.directory $(pwd)
-          make 4x5minikeyboard:vial
+          make 4x5minikeyboard:vial 2>&1 | tee /tmp/build.log
+
+      - name: 显示编译日志末尾
+        if: always()
+        run: tail -80 /tmp/build.log
 
       - name: 列出构建产物
-        run: ls -la vial-qmk/.build/
+        if: always()
+        run: |
+          find vial-qmk -name "*.uf2" -o -name "*.bin" -o -name "*.hex" 2>/dev/null || echo "没有找到固件文件"
+          ls -la vial-qmk/.build/ 2>/dev/null || echo ".build 目录不存在"
 
       - name: 复制固件到普通目录
+        if: always()
         run: |
           mkdir -p firmware
           cp vial-qmk/.build/*.uf2 firmware/ 2>/dev/null || true
           cp vial-qmk/.build/*.bin firmware/ 2>/dev/null || true
           cp vial-qmk/.build/*.hex firmware/ 2>/dev/null || true
+          ls -la firmware/
 
       - name: 上传固件
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: firmware
