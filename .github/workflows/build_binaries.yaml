@@ -74,4 +74,4 @@ jobs:
         with:
           name: firmware
           path: firmware/*
-          if-no-files-found: error
+          if-no-files-found: error 
