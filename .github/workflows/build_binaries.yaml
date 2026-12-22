@@ -19,18 +19,21 @@ jobs:
           submodules: recursive
 
       - name: 把键盘定义放进 vial-qmk
+        shell: bash
         run: |
           set -x
           cp -r keyboards/4x5minikeyboard vial-qmk/keyboards/
           ls -la vial-qmk/keyboards/4x5minikeyboard/
 
       - name: 检查 make
+        shell: bash
         run: |
           set -x
           which make
           make --version
 
       - name: 编译
+        shell: bash
         run: |
           set -x
           cd vial-qmk
@@ -42,16 +45,19 @@ jobs:
 
       - name: 显示编译日志末尾
         if: always()
+        shell: bash
         run: tail -80 /tmp/build.log
 
       - name: 列出构建产物
         if: always()
+        shell: bash
         run: |
           find vial-qmk -name "*.uf2" -o -name "*.bin" -o -name "*.hex" 2>/dev/null || echo "没有找到固件文件"
           ls -la vial-qmk/.build/ 2>/dev/null || echo ".build 目录不存在"
 
       - name: 复制固件到普通目录
         if: always()
+        shell: bash
         run: |
           mkdir -p firmware
           cp vial-qmk/.build/*.uf2 firmware/ 2>/dev/null || true
