@@ -25,12 +25,12 @@ jobs:
           cp -r keyboards/4x5minikeyboard vial-qmk/keyboards/
           ls -la vial-qmk/keyboards/4x5minikeyboard/
 
-      - name: 检查 make
+      - name: 检查 qmk 命令
         shell: bash
         run: |
           set -x
-          which make
-          make --version
+          which qmk
+          qmk --version
 
       - name: 编译
         shell: bash
@@ -40,8 +40,9 @@ jobs:
           pwd
           ls -la keyboards/4x5minikeyboard/
           git config --global --add safe.directory $(pwd)
-          make 4x5minikeyboard:vial 2>&1 | tee /tmp/build.log
-          echo "make exit code: ${PIPESTATUS[0]}"
+          export QMK_HOME=$(pwd)
+          qmk compile -kb 4x5minikeyboard -km vial 2>&1 | tee /tmp/build.log
+          echo "qmk compile exit code: ${PIPESTATUS[0]}"
 
       - name: 显示编译日志末尾
         if: always()
