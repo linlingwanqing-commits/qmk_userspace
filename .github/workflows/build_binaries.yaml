@@ -33,6 +33,10 @@ jobs:
         with:
           name: firmware
           path: |
-            vial-qmk/*.uf2
-            vial-qmk/*.bin
-            vial-qmk/*.hex
+              vial-qmk/.build/*.uf2
+              vial-qmk/.build/*.bin
+              vial-qmk/.build/*.hex
+          if-no-files-found: error
+
+      - name: 列出构建产物
+        run: ls -la vial-qmk/.build/
